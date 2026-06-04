@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { OfflineBuffer, DEFAULT_CAPACITY } from './offlineBuffer.js';
+import { OfflineBuffer, DEFAULT_CAPACITY } from './offlineBuffer';
 
 describe('OfflineBuffer', () => {
   it('push/flush preserves FIFO order', () => {

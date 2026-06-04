@@ -1,13 +1,13 @@
 {
   "//": "Standalone strict config for the PURE logic only. It does NOT extend the",
   "//2": "expo base and does NOT reference react-native/expo, so src/lib typechecks",
-  "//3": "(and vitest runs) even before the native deps are installed. NodeNext is",
-  "//4": "why the lib's relative imports carry explicit .js extensions.",
+  "//3": "(and vitest runs) even before the native deps are installed. Bundler",
+  "//4": "resolution matches Metro and vitest, so relative imports are extensionless.",
   "compilerOptions": {
     "target": "ES2020",
     "lib": ["ES2020"],
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "types": ["node"],
     "strict": true,
     "noUncheckedIndexedAccess": true,

@@ -7,14 +7,14 @@
 // Pure module: it does NOT import react-native. Instead it takes a `createSocket`
 // factory, so production code passes a real WebSocket and tests pass a fake.
 
-import { nextDelay } from './backoff.js';
-import { OfflineBuffer } from './offlineBuffer.js';
+import { nextDelay } from './backoff';
+import { OfflineBuffer } from './offlineBuffer';
 import {
   parseServerFrame,
   type ClientFrame,
   type LocationFrame,
   type ServerFrame,
-} from './protocol.js';
+} from './protocol';
 
 // Minimal surface we need from a socket, compatible with the global WebSocket
 // and with React Native's WebSocket. Event handlers are nullable properties

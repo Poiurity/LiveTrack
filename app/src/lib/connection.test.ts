@@ -3,8 +3,8 @@ import {
   ReconnectingClient,
   AUTH_FAILED_CODE,
   type SocketLike,
-} from './connection.js';
-import type { ClientFrame, LocationFrame } from './protocol.js';
+} from './connection';
+import type { ClientFrame, LocationFrame } from './protocol';
 
 // A hand-rolled fake socket implementing SocketLike. It records everything sent
 // and lets the test drive the lifecycle (open/message/close) synchronously.

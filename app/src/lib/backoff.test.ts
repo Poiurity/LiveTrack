@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { nextDelay, BASE_MS, FACTOR, CAP_MS } from './backoff.js';
+import { nextDelay, BASE_MS, FACTOR, CAP_MS } from './backoff';
 
 describe('nextDelay', () => {
   it('with rand=()=>0 returns the floor (0) for every attempt', () => {
