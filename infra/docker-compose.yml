@@ -1,0 +1,42 @@
+name: livetrack
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: livetrack
+      POSTGRES_PASSWORD: livetrack
+      POSTGRES_DB: livetrack
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    # Host 5433 -> container 5432. Using 5433 on the host avoids clashing with a
+    # local Postgres that may already hold 5432 on the dev machine. The server
+    # container still reaches the database internally on db:5432.
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U livetrack -d livetrack"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  server:
+    build:
+      context: ../server
+      dockerfile: Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://livetrack:livetrack@db:5432/livetrack
+      JWT_SECRET: dev-secret-change-me
+      JWT_TTL: 12h
+      PORT: "8080"
+      HEARTBEAT_INTERVAL_MS: "30000"
+      RATE_LIMIT_PER_SEC: "1"
+      MAX_FRAME_BYTES: "8192"
+    ports:
+      - "8080:8080"
+
+volumes:
+  db_data:
