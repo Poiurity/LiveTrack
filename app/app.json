@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "LiveTrack",
+    "slug": "livetrack",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": false,
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "LiveTrack shares your location with your group while the app is open."
+      }
+    },
+    "android": {
+      "permissions": ["ACCESS_FINE_LOCATION"]
+    },
+    "plugins": ["expo-location"],
+    "_comment_maps": "TODO: react-native-maps uses Apple Maps on iOS with no key. For Android (Google Maps), add an API key under android.config.googleMaps.apiKey before building a standalone APK. It is not needed for Expo Go on iOS."
+  }
+}
