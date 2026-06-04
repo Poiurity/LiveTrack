@@ -91,7 +91,7 @@ front so phones can connect over `wss://`.
 | DB access    | raw `pg`                        | No ORM; plain parameterised SQL and `.sql` migrations          |
 | Auth         | `jose` (HS256 JWT)              | Minimal session tokens verified on the WS handshake            |
 | Tests        | `vitest`                        | Fast unit + integration suite (against a real PostGIS)         |
-| Client       | Expo SDK 51, react-native-maps  | Thin RN app to prove the backend on a real device              |
+| Client       | Expo SDK 54, react-native-maps  | Thin RN app to prove the backend on a real device              |
 | Infra        | Docker Compose, nginx           | Single-host stack, reproducible from one compose file          |
 
 ## How it works
