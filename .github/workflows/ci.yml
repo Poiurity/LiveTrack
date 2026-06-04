@@ -1,0 +1,61 @@
+name: ci
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: livetrack
+          POSTGRES_PASSWORD: livetrack
+          POSTGRES_DB: livetrack
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U livetrack -d livetrack"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # The integration tests create and migrate livetrack_test on the fly; the
+      # unit tests need no database and run regardless.
+      DATABASE_URL: postgres://livetrack:livetrack@localhost:5432/livetrack
+      TEST_DATABASE_URL: postgres://livetrack:livetrack@localhost:5432/livetrack_test
+      JWT_SECRET: ci-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci
+        working-directory: server
+      - run: npm run typecheck
+        working-directory: server
+      - run: npm test
+        working-directory: server
+
+  client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+        working-directory: app
+      # The client side of the failure taxonomy is pure and unit-tested; the lib
+      # typechecks without the native deps via tsconfig.lib.json.
+      - run: npm run typecheck:lib
+        working-directory: app
+      - run: npm test
+        working-directory: app
